@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projetos | Zênite Soluções</title>
+    <link rel="shortcut icon" href="assets/img/logo-Zênite-Soluções.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/img/logo-Zênite-Soluções.png" alt="Logo Zênite Soluções" class="logo-img">
+                <span>Zênite<strong>Soluções</strong></span>
+            </a>
+
+            <nav class="nav-menu" id="nav-menu">
+                <ul>
+                    <li><a href="index.html#home">Início</a></li>
+                    <li><a href="index.html#servicos">Serviços</a></li>
+                    <li><a href="projetos.html" class="active-link">Projetos</a></li>
+                    <li><a href="index.html#diferenciais">Diferenciais</a></li>
+                </ul>
+            </nav>
+
+            <a href="https://wa.me/5575999878628?text=Olá!%20Vi%20a%20página%20de%20projetos%20da%20Zênite%20Soluções%20e%20gostaria%20de%20um%20orçamento." target="_blank" rel="noopener noreferrer" class="btn btn-primary nav-btn">
+                Falar no WhatsApp <i class="fa-brands fa-whatsapp"></i>
+            </a>
+
+            <div class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cabeçalho da Página de Projetos -->
+    <section class="page-hero">
+        <div class="container">
+            <span class="eyebrow">CATÁLOGO COMPLETO</span>
+            <h1>Projetos Finalizados e em Produção</h1>
+            <p>Acompanhe os sistemas, sites, páginas de vendas e aplicações desenvolvidos pela Zênite Soluções — incluindo entregas concluídas e projetos em fase de ajustes ou finalização.</p>
+
+            <!-- Barra de Filtros -->
+            <div class="filter-bar">
+                <div class="filter-group" id="filtro-status">
+                    <button type="button" class="filter-btn active" data-status="todos">Todos os projetos</button>
+                    <button type="button" class="filter-btn" data-status="finalizado">Finalizados</button>
+                    <button type="button" class="filter-btn" data-status="producao">Em produção</button>
+                </div>
+
+                <div class="filter-select-wrap">
+                    <label for="filtro-categoria" class="sr-only">Filtrar por categoria</label>
+                    <select id="filtro-categoria" class="filter-select">
+                        <option value="todas">Todas as categorias</option>
+                        <option value="Sistemas & CRM">Sistemas & CRM</option>
+                        <option value="Páginas de Vendas">Páginas de Vendas</option>
+                        <option value="Nutrição & Web App">Nutrição & Web App</option>
+                        <option value="Clínicas & Saúde">Clínicas & Saúde</option>
+                        <option value="Música & Eventos">Música & Eventos</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção: Em Produção -->
+    <section class="catalog-section" id="secao-producao">
+        <div class="container">
+            <div class="sub-header">
+                <h2><span class="dot dot-amber"></span> Em Produção</h2>
+                <p>Projetos em desenvolvimento, revisão com clientes ou finalização de ajustes.</p>
+            </div>
+            <div class="portfolio-grid" id="grid-producao"></div>
+            <p class="empty-msg hidden" id="vazio-producao">Nenhum projeto em produção corresponde ao filtro selecionado.</p>
+        </div>
+    </section>
+
+    <!-- Seção: Finalizados -->
+    <section class="catalog-section" id="secao-finalizados">
+        <div class="container">
+            <div class="sub-header">
+                <h2><span class="dot dot-blue"></span> Finalizados</h2>
+                <p>Soluções, páginas e sites concluídos e prontos para uso ou apresentação.</p>
+            </div>
+            <div class="portfolio-grid" id="grid-finalizados"></div>
+            <p class="empty-msg hidden" id="vazio-finalizados">Nenhum projeto finalizado corresponde ao filtro selecionado.</p>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <h2>Quer um projeto sob medida para o seu negócio?</h2>
+            <p>Chame no WhatsApp para alinharmos escopo, prazo e formato ideal.</p>
+            <a href="https://wa.me/5575999878628?text=Olá!%20Gostaria%20de%20solicitar%20um%20orçamento%20para%20um%20projeto%20parecido%20com%20os%20do%20portfólio." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-large">
+                Solicitar orçamento <i class="fa-brands fa-whatsapp"></i>
+            </a>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Zênite Soluções. Todos os direitos reservados.</p>
+                <a href="index.html">Voltar ao início</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

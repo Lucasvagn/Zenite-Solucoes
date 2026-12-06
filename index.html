@@ -3,70 +3,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zênite Soluções | Agência de Tecnologia & Desenvolvimento Web</title>
+    <title>Zênite Soluções | Sites, Sistemas Web e Presença Digital</title>
     <link rel="shortcut icon" href="assets/img/logo-Zênite-Soluções.png" type="image/x-icon">
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome (Ícones) -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- CSS -->
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
-    <!-- Header / Nav -->
+    <!-- Cabeçalho -->
     <header class="header">
         <div class="container nav-container">
-            <a href="#" class="logo">Zênite<span>Soluções</span></a>
+            <a href="index.html" class="logo">
+                <img src="assets/img/logo-Zênite-Soluções.png" alt="Logo Zênite Soluções" class="logo-img">
+                <span>Zênite<strong>Soluções</strong></span>
+            </a>
+
             <nav class="nav-menu" id="nav-menu">
                 <ul>
                     <li><a href="#home">Início</a></li>
                     <li><a href="#servicos">Serviços</a></li>
-                    <li><a href="#portfolio">Portfólio</a></li>
+                    <li><a href="projetos.html">Projetos</a></li>
                     <li><a href="#diferenciais">Diferenciais</a></li>
                 </ul>
             </nav>
-            <a href="https://wa.me/5575999878628?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20meu%20projeto." target="_blank" class="btn btn-primary nav-btn">
-                Falar com Especialista <i class="fa-brands fa-whatsapp"></i>
+
+            <a href="https://wa.me/5575999878628?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20meu%20projeto%20com%20a%20Zênite%20Soluções." target="_blank" rel="noopener noreferrer" class="btn btn-primary nav-btn">
+                Falar no WhatsApp <i class="fa-brands fa-whatsapp"></i>
             </a>
-            <div class="menu-toggle" id="menu-toggle">
+
+            <div class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">
                 <i class="fa-solid fa-bars"></i>
             </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
+    <!-- Hero -->
     <section class="hero" id="home">
-        <div class="hero-bg-glow"></div>
         <div class="container hero-content">
             <div class="hero-text">
-                <span class="badge"><i class="fa-solid fa-bolt"></i> Agência Digital de Alta Performance</span>
-                <h1>Transformamos ideias em <span>Experiências Digitais</span> de Alto Impacto.</h1>
-                <p>Criamos Landing Pages, Aplicativos, Aplicações Web e Soluções Tecnológicas sob medida para acelerar o crescimento da sua empresa ou marca.</p>
+                <span class="eyebrow">ZÊNITE SOLUÇÕES • DESENVOLVIMENTO WEB</span>
+                <h1>Sites e sistemas sob medida para <span>negócios que querem crescer.</span></h1>
+                <p>Desenvolvemos páginas comerciais, painéis de gestão e experiências digitais rápidas com HTML, CSS, JavaScript e TypeScript, pensadas para gerar contato e organização real no dia a dia.</p>
+
                 <div class="hero-btns">
-                    <a href="#portfolio" class="btn btn-primary">Ver Nossos Projetos <i class="fa-solid fa-arrow-right"></i></a>
-                    <a href="#servicos" class="btn btn-outline">Conhecer Serviços</a>
+                    <a href="projetos.html" class="btn btn-primary">
+                        Explorar Todos os Projetos <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#servicos" class="btn btn-outline">O que fazemos</a>
                 </div>
+
                 <div class="hero-stats">
                     <div class="stat-item">
+                        <h3 class="counter" data-target="7">0</h3>
+                        <p>Projetos no catálogo</p>
+                    </div>
+                    <div class="stat-item">
                         <h3 class="counter" data-target="100">0</h3><span>%</span>
-                        <p>Design Responsivo</p>
+                        <p>Adaptado para celular</p>
                     </div>
                     <div class="stat-item">
-                        <h3 class="counter" data-target="24">0</h3><span>/7</span>
-                        <p>Suporte & Agilidade</p>
-                    </div>
-                    <div class="stat-item">
-                        <h3 class="counter" data-target="10">0</h3><span>+</span>
-                        <p>Tecnologias Modernas</p>
+                        <h3 class="counter" data-target="100">0</h3><span>%</span>
+                        <p>Código próprio e leve</p>
                     </div>
                 </div>
             </div>
+
             <div class="hero-image">
-                <div class="glass-card main-card">
-                    <img src="assets/img/papel de parede.png" alt="Painel de Tecnologia Zênite">
+                <div class="frame-card">
+                    <img src="assets/img/papel de parede.png" alt="Identidade e tecnologia Zênite Soluções">
                 </div>
             </div>
         </div>
@@ -76,115 +83,102 @@
     <section class="services" id="servicos">
         <div class="container">
             <div class="section-header">
-                <h2>Soluções Tecnológicas</h2>
-                <p>Projetos desenvolvidos com código limpo, foco em conversão e máxima velocidade.</p>
+                <span class="eyebrow">SOLUÇÕES</span>
+                <h2>O que construímos para o seu negócio</h2>
+                <p>Projetos diretos ao ponto, sem excessos visuais e com foco em clareza, velocidade e resultado.</p>
             </div>
+
             <div class="services-grid">
-                <div class="service-card">
-                    <div class="icon"><i class="fa-solid fa-laptop-code"></i></div>
-                    <h3>Landing Pages de Alta Conversão</h3>
-                    <p>Páginas modernas, ultra rápidas e otimizadas para transformar visitantes em clientes no WhatsApp ou e-mail.</p>
-                </div>
-                <div class="service-card">
-                    <div class="icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
-                    <h3>Sistemas & Web Apps</h3>
-                    <p>Desenvolvimento de calculadoras interativas, painéis de gestão e ferramentas sob medida com JavaScript e Python.</p>
-                </div>
-                <div class="service-card">
-                    <div class="icon"><i class="fa-solid fa-rocket"></i></div>
-                    <h3>Otimização & SEO</h3>
-                    <p>Sites preparados para carregar instantaneamente em qualquer celular e ranquear bem nos buscadores.</p>
-                </div>
+                <article class="service-card">
+                    <div class="icon"><i class="fa-solid fa-window-maximize"></i></div>
+                    <h3>Sites Institucionais & Vendas</h3>
+                    <p>Páginas para clínicas, profissionais, artistas e serviços locais com apresentação clara, galeria, agenda e chamada direta para o WhatsApp.</p>
+                </article>
+
+                <article class="service-card">
+                    <div class="icon"><i class="fa-solid fa-table-columns"></i></div>
+                    <h3>CRMs & Ferramentas Web</h3>
+                    <p>Sistemas leves para acompanhar leads interessados, filtrar por período, exportar planilhas em CSV e manter dados organizados na nuvem.</p>
+                </article>
+
+                <article class="service-card">
+                    <div class="icon"><i class="fa-solid fa-gauge-high"></i></div>
+                    <h3>Performance & Estrutura Limpa</h3>
+                    <p>Interfaces organizadas em HTML, CSS e JavaScript/TypeScript com carregamento rápido no celular e fácil manutenção futura.</p>
+                </article>
             </div>
         </div>
     </section>
 
-    
-
-    <!-- Portfólio / Projetos -->
+    <!-- Prévia de Projetos -->
     <section class="portfolio" id="portfolio">
         <div class="container">
-            <div class="section-header">
-                <h2>Nosso Portfólio</h2>
-                <p>Confira alguns dos projetos e soluções desenvolvidas pela Zênite Soluções.</p>
+            <div class="section-header header-row">
+                <div>
+                    <span class="eyebrow">PORTFÓLIO SELECIONADO</span>
+                    <h2>Projetos entregues e em andamento</h2>
+                    <p>Veja uma amostra do que já construímos e acesse a página completa com tudo organizado.</p>
+                </div>
+                <a href="projetos.html" class="btn btn-outline">
+                    Ver página de projetos <i class="fa-solid fa-arrow-right"></i>
+                </a>
             </div>
-            <div class="portfolio-grid">
-                
-                <!-- Projeto 1: Página de vendas proteção veicular -->
-                
-                <div class="portfolio-card">
-                    <div class="portfolio-img">
-                        <img src="assets/img/projeto-lucas-protebem.png" alt="">
-                    </div>
-                    <div class="portfolio-info">
-                        <span class="category">Página de vendas</span>
-                        <h3>Página de vendas de proteção veicular</h3>
-                        <p>Página de vendas profissional criada para destacar os benefícios de proteção veicular e acelerar o fechamento de contratos com clientes.</p>
-                        <a href="https://lucasvagn.github.io/pagina-de-vendas---Lucas-Protebem/" target="_blank" class="btn-link">
-                            Visualizar Projeto Ao Vivo <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        </a>
-                    </div>
-                </div>
 
-                <!-- Projeto 2: Modelo Saúde & Fitness -->
-                
-                <div class="portfolio-card">
-                    <div class="portfolio-img">
-                        <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80" alt="Projeto Saúde e Nutrição">
-                        <span class="tag-status">Projeto Ao Vivo</span>
-                    </div>
-                    <div class="portfolio-info">
-                        <span class="category">Saúde & Fitness</span>
-                        <h3>Landing Page Nutricionista & Personal</h3>
-                        <p>Página responsiva completa com Calculadora Interativa de IMC desenvolvida em JavaScript puro e layout focado em conversão de alunos.</p>
-                        <a href="https://lucasvagn.github.io/projeto-saude/" target="_blank" class="btn-link">
-                            Visualizar Projeto Ao Vivo <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        </a>
-                    </div>
-                </div>
-
-                
-
+            <div class="portfolio-grid" id="preview-projetos">
+                <!-- Preenchido via assets/js/script.js -->
             </div>
         </div>
-        
     </section>
 
     <!-- Diferenciais -->
     <section class="features" id="diferenciais">
         <div class="container">
-            <div class="features-box glass-card">
+            <div class="features-box">
                 <div class="features-text">
-                    <h2>Por que escolher a <span>Zênite Soluções</span>?</h2>
+                    <span class="eyebrow">POR QUE A ZÊNITE</span>
+                    <h2>Atendimento próximo e foco no que funciona</h2>
                     <ul class="features-list">
-                        <li><i class="fa-solid fa-circle-check"></i> <strong>Design Sob Medida:</strong> Nada de templates genéricos ou lentos.</li>
-                        <li><i class="fa-solid fa-circle-check"></i> <strong>Mobile First:</strong> Seu site perfeito tanto no celular quanto no computador.</li>
-                        <li><i class="fa-solid fa-circle-check"></i> <strong>Código Limpo:</strong> Tecnologias modernas para garantir velocidade total.</li>
-                        <li><i class="fa-solid fa-circle-check"></i> <strong>Foco no Seu Resultado:</strong> Estruturas pensadas para gerar vendas e agendamentos.</li>
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            <div><strong>Feito para o seu segmento:</strong> Cada projeto respeita o público da marca — de clínicas e consultórios a artistas e vendas.</div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            <div><strong>Experiência no celular:</strong> A maioria dos seus clientes abre o link pelo smartphone; o layout é pensado primeiro para isso.</div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            <div><strong>Sem engessamento:</strong> Estrutura modular em arquivos limpos, pronta para evoluir conforme sua empresa cresce.</div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            <div><strong>Foco em conversão e rotina:</strong> Botões diretos de contato, calculadoras úteis ou gestão de leads sem complicação.</div>
+                        </li>
                     </ul>
                 </div>
+
                 <div class="features-img">
-                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Equipe Zênite Soluções">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Desenvolvimento e planejamento Zênite Soluções">
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- CTA / Rodapé -->
+    <!-- Rodapé -->
     <footer class="footer">
         <div class="container footer-content">
-            <h2>Pronto para elevar a presença digital da sua empresa?</h2>
-            <p>Entre em contato hoje mesmo e solicite um orçamento sem compromisso com a Zênite Soluções.</p>
-            <a href="https://wa.me/5575999878628?text=Olá!%20Vim%20pelo%20site%20da%20Zênite%20e%20quero%20um%20orçamento." target="_blank" class="btn btn-primary btn-large">
-                Iniciar Projeto no WhatsApp <i class="fa-brands fa-whatsapp"></i>
+            <h2>Vamos tirar o seu projeto do papel?</h2>
+            <p>Fale direto com a Zênite Soluções no WhatsApp e veja como estruturar seu site ou sistema.</p>
+            <a href="https://wa.me/5575999878628?text=Olá!%20Vim%20pelo%20site%20da%20Zênite%20Soluções%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-large">
+                Iniciar conversa no WhatsApp <i class="fa-brands fa-whatsapp"></i>
             </a>
             <div class="footer-bottom">
-                <p>&copy; 2026 Zênite Soluções Tecnológicas. Todos os direitos reservados.</p>
+                <p>&copy; 2026 Zênite Soluções. Todos os direitos reservados.</p>
+                <a href="projetos.html">Catálogo de Projetos</a>
             </div>
         </div>
     </footer>
 
-    <!-- JS -->
     <script src="assets/js/script.js"></script>
 </body>
 </html>
