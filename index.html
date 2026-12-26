@@ -26,11 +26,12 @@
                     <li><a href="#home">Início</a></li>
                     <li><a href="#servicos">Serviços</a></li>
                     <li><a href="projetos.html">Projetos</a></li>
-                    <li><a href="#diferenciais">Diferenciais</a></li>
+                    <li><a href="#quem-somos">Quem Somos</a></li>
+                    <li><a href="#simulador">Simulador</a></li>
                 </ul>
             </nav>
 
-            <a href="https://wa.me/5575999878628?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20meu%20projeto%20com%20a%20Zênite%20Soluções." target="_blank" rel="noopener noreferrer" class="btn btn-primary nav-btn">
+            <a href="https://wa.me/5575999355401?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20meu%20projeto%20com%20a%20Z%C3%AAnite%20Solu%C3%A7%C3%B5es." target="_blank" rel="noopener noreferrer" class="btn btn-primary nav-btn">
                 Falar no WhatsApp <i class="fa-brands fa-whatsapp"></i>
             </a>
 
@@ -41,7 +42,7 @@
     </header>
 
     <!-- Hero -->
-    <section class="hero" id="home">
+    <section class="hero reveal" id="home">
         <div class="container hero-content">
             <div class="hero-text">
                 <span class="eyebrow">ZÊNITE SOLUÇÕES • DESENVOLVIMENTO WEB</span>
@@ -49,10 +50,10 @@
                 <p>Desenvolvemos páginas comerciais, painéis de gestão e experiências digitais rápidas com HTML, CSS, JavaScript e TypeScript, pensadas para gerar contato e organização real no dia a dia.</p>
 
                 <div class="hero-btns">
-                    <a href="projetos.html" class="btn btn-primary">
-                        Explorar Todos os Projetos <i class="fa-solid fa-arrow-right"></i>
+                    <a href="#simulador" class="btn btn-primary">
+                        Montar Meu Projeto <i class="fa-solid fa-arrow-right"></i>
                     </a>
-                    <a href="#servicos" class="btn btn-outline">O que fazemos</a>
+                    <a href="projetos.html" class="btn btn-outline">Explorar Todos os Projetos</a>
                 </div>
 
                 <div class="hero-stats">
@@ -72,15 +73,25 @@
             </div>
 
             <div class="hero-image">
-                <div class="frame-card">
-                    <img src="assets/img/papel de parede.png" alt="Identidade e tecnologia Zênite Soluções">
+                <div class="led-orbit-wrap">
+                    <div class="hologram-scene tilt-card float-card" id="zenite-hologram">
+                        <div class="hologram-card">
+                            <div class="hologram-face hologram-front">
+                                <img src="assets/img/papel de parede.png" alt="Identidade e tecnologia Zênite Soluções">
+                            </div>
+                            <div class="hologram-face hologram-back">
+                                <img src="assets/img/logo-Zênite-Soluções.png" alt="Holograma Zênite Soluções">
+                                <span>ZÊNITE<strong>SOLUÇÕES</strong></span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Serviços -->
-    <section class="services" id="servicos">
+    <section class="services reveal" id="servicos">
         <div class="container">
             <div class="section-header">
                 <span class="eyebrow">SOLUÇÕES</span>
@@ -89,19 +100,19 @@
             </div>
 
             <div class="services-grid">
-                <article class="service-card">
+                <article class="service-card spotlight-card">
                     <div class="icon"><i class="fa-solid fa-window-maximize"></i></div>
                     <h3>Sites Institucionais & Vendas</h3>
-                    <p>Páginas para clínicas, profissionais, artistas e serviços locais com apresentação clara, galeria, agenda e chamada direta para o WhatsApp.</p>
+                    <p>Páginas para clínicas, óticas, profissionais e serviços locais com apresentação clara, galeria, agenda e chamada direta para o WhatsApp.</p>
                 </article>
 
-                <article class="service-card">
+                <article class="service-card spotlight-card">
                     <div class="icon"><i class="fa-solid fa-table-columns"></i></div>
                     <h3>CRMs & Ferramentas Web</h3>
                     <p>Sistemas leves para acompanhar leads interessados, filtrar por período, exportar planilhas em CSV e manter dados organizados na nuvem.</p>
                 </article>
 
-                <article class="service-card">
+                <article class="service-card spotlight-card">
                     <div class="icon"><i class="fa-solid fa-gauge-high"></i></div>
                     <h3>Performance & Estrutura Limpa</h3>
                     <p>Interfaces organizadas em HTML, CSS e JavaScript/TypeScript com carregamento rápido no celular e fácil manutenção futura.</p>
@@ -110,18 +121,21 @@
         </div>
     </section>
 
-    <!-- Prévia de Projetos -->
-    <section class="portfolio" id="portfolio">
+    <!-- Prévia de Projetos com Abas -->
+    <section class="portfolio reveal" id="portfolio">
         <div class="container">
             <div class="section-header header-row">
                 <div>
                     <span class="eyebrow">PORTFÓLIO SELECIONADO</span>
                     <h2>Projetos entregues e em andamento</h2>
-                    <p>Veja uma amostra do que já construímos e acesse a página completa com tudo organizado.</p>
+                    <p>Alterne entre os status para ver o que já está no ar e o que está em revisão.</p>
                 </div>
-                <a href="projetos.html" class="btn btn-outline">
-                    Ver página de projetos <i class="fa-solid fa-arrow-right"></i>
-                </a>
+
+                <div class="home-tabs" role="tablist" aria-label="Filtrar prévia de projetos">
+                    <button type="button" class="filter-btn active" data-home-filter="destaques">Destaques</button>
+                    <button type="button" class="filter-btn" data-home-filter="finalizado">Concluídos</button>
+                    <button type="button" class="filter-btn" data-home-filter="producao">Em Construção</button>
+                </div>
             </div>
 
             <div class="portfolio-grid" id="preview-projetos">
@@ -130,36 +144,86 @@
         </div>
     </section>
 
-    <!-- Diferenciais -->
-    <section class="features" id="diferenciais">
+    <!-- Quem Somos (Humanizado) -->
+    <section class="features reveal" id="quem-somos">
         <div class="container">
             <div class="features-box">
                 <div class="features-text">
-                    <span class="eyebrow">POR QUE A ZÊNITE</span>
-                    <h2>Atendimento próximo e foco no que funciona</h2>
-                    <ul class="features-list">
+                    <span class="eyebrow">QUEM SOMOS</span>
+                    <h2>Lucas Cardoso • Fundador & Desenvolvedor Web</h2>
+                    <p class="about-lead">Antes de focar em código, construí anos de experiência em vendas consultivas e proteção veicular — entendendo de perto o que faz o cliente confiar e fechar negócio.</p>
+                    <p class="about-lead">Na Zênite Soluções, uno essa visão comercial com HTML, CSS, JavaScript e TypeScript para entregar páginas e sistemas que geram contato e organização real.</p>
+
+                    <ul class="features-list" id="diferenciais">
                         <li>
                             <i class="fa-solid fa-check"></i>
-                            <div><strong>Feito para o seu segmento:</strong> Cada projeto respeita o público da marca — de clínicas e consultórios a artistas e vendas.</div>
+                            <div><strong>Foco no seu segmento:</strong> Cada projeto respeita o público da marca — de clínicas e óticas a vendas e eventos.</div>
                         </li>
                         <li>
                             <i class="fa-solid fa-check"></i>
-                            <div><strong>Experiência no celular:</strong> A maioria dos seus clientes abre o link pelo smartphone; o layout é pensado primeiro para isso.</div>
+                            <div><strong>Experiência no celular:</strong> Layout pensado primeiro para quem abre o link pelo smartphone.</div>
                         </li>
                         <li>
                             <i class="fa-solid fa-check"></i>
-                            <div><strong>Sem engessamento:</strong> Estrutura modular em arquivos limpos, pronta para evoluir conforme sua empresa cresce.</div>
+                            <div><strong>Sem engessamento:</strong> Estrutura modular pronta para evoluir de landing page para site multipágina ou CRM.</div>
                         </li>
                         <li>
                             <i class="fa-solid fa-check"></i>
-                            <div><strong>Foco em conversão e rotina:</strong> Botões diretos de contato, calculadoras úteis ou gestão de leads sem complicação.</div>
+                            <div><strong>Atendimento direto:</strong> Você fala com quem desenvolve e acompanha cada etapa.</div>
                         </li>
                     </ul>
                 </div>
 
                 <div class="features-img">
-                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Desenvolvimento e planejamento Zênite Soluções">
+                    <div class="founder-card tilt-card">
+                        <img src="assets/img/lucas-zenite.jpeg" alt="Lucas Cardoso, fundador e desenvolvedor web da Zênite Soluções">
+                    </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simulador de Projeto em 3 Passos -->
+    <section class="simulator-section reveal" id="simulador">
+        <div class="container">
+            <div class="section-header">
+                <span class="eyebrow">SIMULADOR INTERATIVO</span>
+                <h2>Monte seu projeto em 3 passos</h2>
+                <p>Escolha o formato, marque os extras e envie o resumo pronto para o WhatsApp da Zênite.</p>
+            </div>
+
+            <div class="simulator-grid">
+                <div class="simulator-steps">
+                    <div class="sim-step">
+                        <h3>1. O que você precisa construir?</h3>
+                        <div class="sim-options" id="sim-tipo">
+                            <button type="button" class="sim-chip active" data-value="Landing Page (Conversão)">Landing Page</button>
+                            <button type="button" class="sim-chip" data-value="Site Institucional (Multipágina)">Site Institucional</button>
+                            <button type="button" class="sim-chip" data-value="CRM / Painel Web">CRM / Sistema</button>
+                            <button type="button" class="sim-chip" data-value="Agente de IA / Automação">Agente de IA</button>
+                        </div>
+                    </div>
+
+                    <div class="sim-step">
+                        <h3>2. Recursos extras</h3>
+                        <div class="sim-options" id="sim-extras">
+                            <button type="button" class="sim-chip active" data-value="Integração WhatsApp">WhatsApp Direto</button>
+                            <button type="button" class="sim-chip" data-value="SEO Local (Google)">SEO Local</button>
+                            <button type="button" class="sim-chip" data-value="Domínio e Hospedagem">Domínio/Hospedagem</button>
+                            <button type="button" class="sim-chip" data-value="Painel Simples">Painel Simples</button>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="simulator-summary spotlight-card">
+                    <span class="eyebrow">3. RESUMO AO VIVO</span>
+                    <h3 id="resumo-tipo">Landing Page (Conversão)</h3>
+                    <p id="resumo-extras">Extras: Integração WhatsApp</p>
+                    <p class="sim-prazo" id="resumo-prazo">Prazo estimado: 3 a 7 dias úteis</p>
+                    <a id="btn-whatsapp-simulador" href="https://wa.me/5575999355401" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-large">
+                        Receber proposta no WhatsApp <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                </aside>
             </div>
         </div>
     </section>
@@ -169,7 +233,7 @@
         <div class="container footer-content">
             <h2>Vamos tirar o seu projeto do papel?</h2>
             <p>Fale direto com a Zênite Soluções no WhatsApp e veja como estruturar seu site ou sistema.</p>
-            <a href="https://wa.me/5575999878628?text=Olá!%20Vim%20pelo%20site%20da%20Zênite%20Soluções%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-large">
+            <a href="https://wa.me/5575999355401?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Z%C3%AAnite%20Solu%C3%A7%C3%B5es%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-large">
                 Iniciar conversa no WhatsApp <i class="fa-brands fa-whatsapp"></i>
             </a>
             <div class="footer-bottom">

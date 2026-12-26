@@ -251,23 +251,159 @@ img {
     margin: 4px 0 0;
 }
 
-.frame-card {
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: 18px;
-    padding: 14px;
+/* LED Laranja Girando + Flutuação + Holograma 3D */
+.led-orbit-wrap {
+    position: relative;
+    border-radius: 22px;
+    padding: 3px;
+    overflow: hidden;
+    box-shadow: 0 0 38px rgba(255, 153, 0, 0.25);
 }
 
-.frame-card img {
+.led-orbit-wrap::before {
+    content: "";
+    position: absolute;
+    inset: -65%;
+    background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 230deg,
+        rgba(255, 153, 0, 0.35) 280deg,
+        #ff9900 328deg,
+        #ffd27d 352deg,
+        transparent 360deg
+    );
+    animation: zeniteLedSpin 5.5s linear infinite;
+    z-index: 0;
+}
+
+.led-orbit-wrap::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 19px;
+    background-color: var(--bg-base);
+    z-index: 0;
+}
+
+.hologram-scene {
+    position: relative;
+    z-index: 1;
+    perspective: 1100px;
+    cursor: pointer;
+    transition: transform 0.16s ease-out;
+    transform-style: preserve-3d;
+}
+
+.float-card {
+    animation: zeniteFloat 5s ease-in-out infinite;
+}
+
+.hologram-card {
+    position: relative;
     width: 100%;
+    aspect-ratio: 4 / 3;
+    transform-style: preserve-3d;
+    animation: zeniteHologramSpin 9s linear infinite;
+}
+
+.hologram-scene.paused .hologram-card {
+    animation-play-state: paused;
+}
+
+.hologram-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-accent);
+    border-radius: 19px;
+    padding: 14px;
+    overflow: hidden;
+}
+
+.hologram-face img {
+    width: 100%;
+    height: 100%;
     border-radius: 12px;
     object-fit: cover;
+}
+
+.hologram-face::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        125deg,
+        transparent 25%,
+        rgba(255, 153, 0, 0.2) 48%,
+        rgba(59, 130, 246, 0.16) 56%,
+        transparent 75%
+    );
+    mix-blend-mode: screen;
+}
+
+.hologram-back {
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: radial-gradient(circle at top, #12264d 0%, var(--bg-card) 70%);
+}
+
+.hologram-back img {
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+}
+
+.hologram-back span {
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    color: var(--text-primary);
+}
+
+.hologram-back strong {
+    color: var(--amber);
+    margin-left: 6px;
+}
+
+@keyframes zeniteLedSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes zeniteFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 0 -10px;
+    }
+}
+
+@keyframes zeniteHologramSpin {
+    0% {
+        transform: rotateY(0deg) rotateX(4deg);
+    }
+    50% {
+        transform: rotateY(180deg) rotateX(-4deg);
+    }
+    100% {
+        transform: rotateY(360deg) rotateX(4deg);
+    }
 }
 
 /* Seções */
 .services,
 .portfolio,
-.catalog-section {
+.catalog-section,
+.simulator-section {
     padding: 80px 0;
 }
 
@@ -306,6 +442,36 @@ img {
 .section-header p {
     color: var(--text-muted);
     font-size: 1rem;
+}
+
+/* Spotlight (brilho seguindo o cursor) */
+.spotlight-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.spotlight-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        340px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 153, 0, 0.15),
+        transparent 65%
+    );
+}
+
+/* Scroll reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 /* Serviços */
@@ -350,6 +516,34 @@ img {
 .service-card p {
     color: var(--text-muted);
     font-size: 0.93rem;
+}
+
+/* Abas da Home e Filtros do Catálogo */
+.home-tabs,
+.filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filter-btn {
+    background-color: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+    padding: 9px 16px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: var(--amber);
+    color: #040a18;
+    border-color: var(--amber);
 }
 
 /* Cards de Projetos */
@@ -502,32 +696,6 @@ img {
     border-top: 1px solid var(--border-subtle);
 }
 
-.filter-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.filter-btn {
-    background-color: var(--bg-card);
-    color: var(--text-secondary);
-    border: 1px solid var(--border-subtle);
-    padding: 9px 16px;
-    border-radius: 9px;
-    font-family: inherit;
-    font-weight: 600;
-    font-size: 0.88rem;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.filter-btn:hover,
-.filter-btn.active {
-    background-color: var(--amber);
-    color: #040a18;
-    border-color: var(--amber);
-}
-
 .filter-select {
     background-color: var(--bg-card);
     color: var(--text-primary);
@@ -586,9 +754,9 @@ img {
     padding: 16px 0;
 }
 
-/* Diferenciais */
+/* Quem Somos / Diferenciais */
 .features {
-    padding: 30px 0 84px;
+    padding: 30px 0 64px;
 }
 
 .features-box {
@@ -605,13 +773,20 @@ img {
 .features-text h2 {
     font-size: clamp(1.65rem, 2.8vw, 2.15rem);
     font-weight: 800;
-    margin-bottom: 22px;
+    margin-bottom: 14px;
+}
+
+.about-lead {
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+    margin-bottom: 14px;
 }
 
 .features-list {
     list-style: none;
     display: grid;
-    gap: 16px;
+    gap: 14px;
+    margin-top: 18px;
 }
 
 .features-list li {
@@ -627,10 +802,95 @@ img {
     margin-top: 4px;
 }
 
-.features-img img {
+.founder-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
+    padding: 12px;
+    transition: transform 0.18s ease-out, border-color 0.2s ease;
+    transform-style: preserve-3d;
+}
+
+.founder-card img {
     width: 100%;
-    border-radius: 14px;
+    border-radius: 12px;
     object-fit: cover;
+}
+
+/* Simulador de Projeto em 3 Passos */
+.simulator-section {
+    background-color: var(--bg-elevated);
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.simulator-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.9fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.sim-step {
+    margin-bottom: 24px;
+}
+
+.sim-step h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.sim-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.sim-chip {
+    background-color: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    padding: 10px 16px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sim-chip:hover,
+.sim-chip.active {
+    background-color: var(--amber);
+    color: #040a18;
+    border-color: var(--amber);
+}
+
+.simulator-summary {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-accent);
+    border-radius: 18px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.simulator-summary h3 {
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+.simulator-summary p {
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+}
+
+.sim-prazo {
+    color: var(--amber) !important;
+    font-weight: 700;
+    margin-bottom: 8px;
 }
 
 /* Rodapé */
@@ -678,12 +938,21 @@ img {
     color: var(--amber);
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .led-orbit-wrap::before,
+    .float-card,
+    .hologram-card {
+        animation: none;
+    }
+}
+
 /* Responsividade */
 @media (max-width: 960px) {
     .hero-content,
     .services-grid,
     .portfolio-grid,
-    .features-box {
+    .features-box,
+    .simulator-grid {
         grid-template-columns: 1fr;
     }
 }

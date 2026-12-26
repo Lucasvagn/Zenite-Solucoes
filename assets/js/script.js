@@ -1,8 +1,10 @@
 // =========================================================
-// ZÊNITE SOLUÇÕES - NAVEGAÇÃO, CONTADORES E CATÁLOGO DE PROJETOS
+// ZÊNITE SOLUÇÕES - NAVEGAÇÃO, INTERATIVIDADE E CATÁLOGO
 // =========================================================
 
-// 1. Menu Mobile
+const WHATSAPP_ZENITE = '5575999355401';
+
+// 1. Menu Mobile (abre/fecha no celular e fecha ao clicar num link)
 const menuToggle = document.getElementById('menu-toggle');
 const navMenu = document.getElementById('nav-menu');
 
@@ -18,7 +20,7 @@ if (menuToggle && navMenu) {
     });
 }
 
-// 2. Contador de Estatísticas
+// 2. Contador de Estatísticas (anima uma única vez ao entrar na tela)
 const counters = document.querySelectorAll('.counter');
 let counted = false;
 
@@ -51,13 +53,65 @@ const checkCountersVisibility = () => {
 };
 
 if (counters.length > 0) {
-    window.addEventListener('scroll', checkCountersVisibility);
+    window.addEventListener('scroll', checkCountersVisibility, { passive: true });
     window.addEventListener('load', checkCountersVisibility);
 }
 
+// 3. Revelação suave das seções no scroll (IntersectionObserver)
+const revealElements = document.querySelectorAll('.reveal');
+if (revealElements.length > 0) {
+    const revealObserver = new IntersectionObserver(
+        entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('is-visible');
+                revealObserver.unobserve(entry.target);
+            });
+        },
+        { threshold: 0.12 }
+    );
+
+    revealElements.forEach(el => revealObserver.observe(el));
+}
+
+// 4. Spotlight (brilho radial seguindo o cursor nos cards)
+function bindSpotlight(root = document) {
+    root.querySelectorAll('.spotlight-card').forEach(card => {
+        if (card.dataset.spotlightBound) return;
+        card.dataset.spotlightBound = 'true';
+        card.addEventListener('mousemove', e => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        });
+    });
+}
+bindSpotlight();
+
+// 5. Inclinação 3D leve nos cards de destaque (Hero e Quem Somos)
+document.querySelectorAll('.tilt-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${(-y * 9).toFixed(2)}deg) rotateY(${(x * 9).toFixed(2)}deg)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+    });
+});
+
+// 5b. Pausa/retoma o giro holográfico 3D no hover ou clique
+const hologramScene = document.getElementById('zenite-hologram');
+if (hologramScene) {
+    hologramScene.addEventListener('mouseenter', () => hologramScene.classList.add('paused'));
+    hologramScene.addEventListener('mouseleave', () => hologramScene.classList.remove('paused'));
+    hologramScene.addEventListener('click', () => hologramScene.classList.toggle('paused'));
+}
+
 // =========================================================
-// 3. BASE DE PROJETOS (FINALIZADOS E EM PRODUÇÃO)
-// Edite os links e status ("finalizado" | "producao") aqui.
+// 6. BASE DE PROJETOS (FINALIZADOS E EM PRODUÇÃO)
 // =========================================================
 const PROJETOS_ZENITE = [
     {
@@ -72,15 +126,15 @@ const PROJETOS_ZENITE = [
         url: 'https://lucasvagn.github.io/pagina-de-vendas---Lucas-Protebem/'
     },
     {
-        id: 'landing-nutricionista-personal',
-        titulo: 'Landing Page Nutricionista & Personal',
-        categoria: 'Nutrição & Web App',
+        id: 'site-renovaclin',
+        titulo: 'Site Renovaclin (Dra. Bruna)',
+        categoria: 'Clínicas & Saúde',
         status: 'finalizado',
         destaqueHome: true,
-        imagem: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80',
-        descricao: 'Página responsiva com Calculadora Interativa de IMC em JavaScript e layout voltado à captação de alunos e pacientes.',
+        imagem: 'assets/img/projeto-bruna.png',
+        descricao: 'Site institucional concluído e publicado para clínica médica e estética da Dra. Bruna, com foco em apresentação e contato.',
         stack: ['HTML', 'CSS', 'JavaScript'],
-        url: 'https://lucasvagn.github.io/projeto-saude/'
+        url: 'https://www.renovvaclin.com.br/'
     },
     {
         id: 'crm-zenite',
@@ -105,6 +159,17 @@ const PROJETOS_ZENITE = [
         url: ''
     },
     {
+        id: 'landing-nutricionista-personal',
+        titulo: 'Landing Page Nutricionista & Personal',
+        categoria: 'Nutrição & Web App',
+        status: 'finalizado',
+        destaqueHome: false,
+        imagem: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80',
+        descricao: 'Página responsiva com Calculadora Interativa de IMC em JavaScript e layout voltado à captação de alunos e pacientes.',
+        stack: ['HTML', 'CSS', 'JavaScript'],
+        url: 'https://lucasvagn.github.io/projeto-saude/'
+    },
+    {
         id: 'site-nutricionista-imc',
         titulo: 'Site para Nutricionista com Calculadora de IMC',
         categoria: 'Nutrição & Web App',
@@ -114,17 +179,6 @@ const PROJETOS_ZENITE = [
         descricao: 'Aplicação e site voltados a acompanhamento nutricional com cálculo rápido de IMC e orientação de atendimento.',
         stack: ['HTML', 'CSS', 'JavaScript'],
         url: 'https://lucasvagn.github.io/projeto-saude/'
-    },
-    {
-        id: 'site-renovaclin',
-        titulo: 'Site Renovaclin (Dra. Bruna)',
-        categoria: 'Clínicas & Saúde',
-        status: 'producao',
-        destaqueHome: false,
-        imagem: 'assets/img/projeto-bruna.png',
-        descricao: 'Site institucional para clínica médica e estética, em fase de revisão e ajustes finais com a equipe da Dra. Bruna para publicação e parceria de divulgação.',
-        stack: ['HTML', 'CSS', 'JavaScript'],
-        url: ''
     },
     {
         id: 'site-fernandinho',
@@ -157,7 +211,7 @@ function criarCardProjeto(projeto) {
         .join('');
 
     return `
-        <article class="portfolio-card">
+        <article class="portfolio-card spotlight-card">
             <div class="portfolio-img">
                 <img src="${projeto.imagem}" alt="${projeto.titulo}" loading="lazy">
                 <span class="tag-status ${classeStatus}">${rotuloStatus}</span>
@@ -173,14 +227,32 @@ function criarCardProjeto(projeto) {
     `;
 }
 
-// Renderização na Home (prévia com 3 projetos)
+// 7. Renderização na Home com abas (Destaques / Concluídos / Em Construção)
 const containerPreview = document.getElementById('preview-projetos');
 if (containerPreview) {
-    const destaques = PROJETOS_ZENITE.filter(p => p.destaqueHome).slice(0, 3);
-    containerPreview.innerHTML = destaques.map(criarCardProjeto).join('');
+    const renderPreviewHome = (filtro = 'destaques') => {
+        let lista = [];
+        if (filtro === 'destaques') {
+            lista = PROJETOS_ZENITE.filter(p => p.destaqueHome).slice(0, 3);
+        } else {
+            lista = PROJETOS_ZENITE.filter(p => p.status === filtro);
+        }
+        containerPreview.innerHTML = lista.map(criarCardProjeto).join('');
+        bindSpotlight(containerPreview);
+    };
+
+    renderPreviewHome('destaques');
+
+    document.querySelectorAll('[data-home-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('[data-home-filter]').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderPreviewHome(btn.getAttribute('data-home-filter'));
+        });
+    });
 }
 
-// Renderização e Filtros na Página de Projetos (projetos.html)
+// 8. Renderização e Filtros na Página de Projetos (projetos.html)
 const gridProducao = document.getElementById('grid-producao');
 const gridFinalizados = document.getElementById('grid-finalizados');
 
@@ -195,8 +267,7 @@ if (gridProducao && gridFinalizados) {
 
     const renderizarCatalogo = () => {
         const filtrados = PROJETOS_ZENITE.filter(projeto => {
-            const matchCategoria = categoriaAtiva === 'todas' || projeto.categoria === categoriaAtiva;
-            return matchCategoria;
+            return categoriaAtiva === 'todas' || projeto.categoria === categoriaAtiva;
         });
 
         const emProducao = filtrados.filter(p => p.status === 'producao');
@@ -209,10 +280,12 @@ if (gridProducao && gridFinalizados) {
         if (secaoFinalizados) secaoFinalizados.classList.toggle('hidden', !mostrarFinalizados);
 
         gridProducao.innerHTML = emProducao.map(criarCardProjeto).join('');
-        vazioProducao.classList.toggle('hidden', emProducao.length > 0);
+        if (vazioProducao) vazioProducao.classList.toggle('hidden', emProducao.length > 0);
 
         gridFinalizados.innerHTML = finalizados.map(criarCardProjeto).join('');
-        vazioFinalizados.classList.toggle('hidden', finalizados.length > 0);
+        if (vazioFinalizados) vazioFinalizados.classList.toggle('hidden', finalizados.length > 0);
+
+        bindSpotlight(document);
     };
 
     document.querySelectorAll('#filtro-status .filter-btn').forEach(btn => {
@@ -233,4 +306,61 @@ if (gridProducao && gridFinalizados) {
     }
 
     renderizarCatalogo();
+}
+
+// 9. Simulador de Projeto em 3 Passos conectado ao WhatsApp
+const simTipoContainer = document.getElementById('sim-tipo');
+const simExtrasContainer = document.getElementById('sim-extras');
+
+if (simTipoContainer && simExtrasContainer) {
+    let tipoSelecionado = 'Landing Page (Conversão)';
+    const extrasSelecionados = new Set(['Integração WhatsApp']);
+
+    const atualizarSimulador = () => {
+        const resumoTipo = document.getElementById('resumo-tipo');
+        const resumoExtras = document.getElementById('resumo-extras');
+        const resumoPrazo = document.getElementById('resumo-prazo');
+        const linkZap = document.getElementById('btn-whatsapp-simulador');
+        if (!resumoTipo || !resumoExtras || !linkZap) return;
+
+        const extrasTexto = extrasSelecionados.size ? [...extrasSelecionados].join(', ') : 'Sem extras';
+        let prazo = 'Prazo estimado: 5 a 12 dias úteis';
+        if (tipoSelecionado.includes('Landing Page')) {
+            prazo = 'Prazo estimado: 3 a 7 dias úteis';
+        } else if (tipoSelecionado.includes('CRM') || tipoSelecionado.includes('IA')) {
+            prazo = 'Prazo estimado: 15 a 30 dias úteis';
+        }
+
+        resumoTipo.textContent = tipoSelecionado;
+        resumoExtras.textContent = `Extras: ${extrasTexto}`;
+        if (resumoPrazo) resumoPrazo.textContent = prazo;
+
+        const mensagem = `Olá, Zênite! Montei um projeto no site: ${tipoSelecionado} | Extras: ${extrasTexto}. Gostaria de um orçamento.`;
+        linkZap.href = `https://wa.me/${WHATSAPP_ZENITE}?text=${encodeURIComponent(mensagem)}`;
+    };
+
+    simTipoContainer.querySelectorAll('.sim-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+            simTipoContainer.querySelectorAll('.sim-chip').forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+            tipoSelecionado = chip.getAttribute('data-value') || tipoSelecionado;
+            atualizarSimulador();
+        });
+    });
+
+    simExtrasContainer.querySelectorAll('.sim-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+            const valor = chip.getAttribute('data-value');
+            if (!valor) return;
+            chip.classList.toggle('active');
+            if (extrasSelecionados.has(valor)) {
+                extrasSelecionados.delete(valor);
+            } else {
+                extrasSelecionados.add(valor);
+            }
+            atualizarSimulador();
+        });
+    });
+
+    atualizarSimulador();
 }
